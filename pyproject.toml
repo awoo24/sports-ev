@@ -1,0 +1,35 @@
+[project]
+name = "evbot"
+version = "0.1.0"
+description = "Personal +EV sports betting detection system"
+requires-python = ">=3.12"
+dependencies = [
+    "aiohttp>=3.9",
+    "asyncpg>=0.29",
+    "redis>=5.0",
+    "pydantic>=2.5",
+    "pydantic-settings>=2.1",
+    "structlog>=24.1",
+    "tenacity>=8.2",
+    "python-dotenv>=1.0",
+    "orjson>=3.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.1",
+    "mypy>=1.7",
+    "pytest>=7.4",
+    "pytest-asyncio>=0.23",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "A", "SIM", "RET"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
